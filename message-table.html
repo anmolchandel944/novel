@@ -1,0 +1,1773 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Message Table | Novelium</title>
+
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#0b1120;color:#fff;overflow-x:hidden;line-height:1.9}
+
+/* PARTICLES */
+#particles{position:fixed;inset:0;z-index:-2}
+.particle{
+position:absolute;
+width:4px;
+height:4px;
+background:#73ff48;
+border-radius:50%;
+opacity:.5;
+animation:float linear infinite
+}
+@keyframes float{
+from{transform:translateY(100vh)}
+to{transform:translateY(-120px)}
+}
+
+/* PROGRESS */
+.progress{
+position:fixed;
+top:0;
+left:0;
+height:4px;
+width:0;
+background:#73ff48;
+z-index:99999
+}
+
+/* NAV */
+nav{
+position:sticky;
+top:0;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 6%;
+background:rgba(0,0,0,.35);
+backdrop-filter:blur(20px);
+z-index:999
+}
+.logo{
+font-size:1.4rem;
+font-weight:700
+}
+.logo span{
+color:#73ff48
+}
+.nav-right{
+display:flex;
+align-items:center;
+gap:10px
+}
+#progressCircle{
+background:#73ff48;
+color:#000;
+padding:8px 12px;
+border-radius:30px;
+font-weight:700
+}
+.controls button{
+border:none;
+background:#00d9ff;
+padding:8px 12px;
+border-radius:10px;
+cursor:pointer
+}
+
+/* HERO */
+.hero{
+height:75vh;
+background:url("img/message-bg.jpg") center/cover;
+position:relative;
+display:flex;
+justify-content:center;
+align-items:center
+}
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.7)
+}
+.hero-content{
+position:relative;
+text-align:center;
+padding:20px;
+max-width:900px
+}
+.hero-content h1{
+font-size:4rem;
+margin-bottom:15px
+}
+.hero-content p{
+color:#ccc;
+font-size:1.1rem
+}
+
+/* LAYOUT */
+.container{
+max-width:1400px;
+margin:auto;
+padding:50px 5%;
+display:grid;
+grid-template-columns:300px 1fr;
+gap:35px
+}
+
+/* SIDEBAR */
+.sidebar{
+position:sticky;
+top:90px;
+height:max-content;
+background:rgba(255,255,255,.06);
+backdrop-filter:blur(20px);
+padding:20px;
+border-radius:20px;
+border:1px solid rgba(255,255,255,.08)
+}
+.sidebar img{
+width:100%;
+border-radius:15px;
+margin-bottom:15px
+}
+.sidebar h3{
+margin-bottom:10px
+}
+.sidebar p{
+color:#ccc;
+margin-bottom:10px
+}
+.btn{
+display:block;
+text-align:center;
+text-decoration:none;
+padding:12px;
+border-radius:12px;
+font-weight:600;
+margin-top:10px
+}
+.bookmark{
+background:#73ff48;
+color:#000
+}
+.share{
+background:#00d9ff;
+color:#000
+}
+
+/* READER */
+.reader{
+background:rgba(255,255,255,.04);
+backdrop-filter:blur(15px);
+padding:40px;
+border-radius:20px
+}
+.jump{
+display:flex;
+gap:10px;
+margin-bottom:30px
+}
+.jump select,
+.jump button{
+padding:12px;
+border:none;
+border-radius:10px
+}
+.jump button{
+background:#73ff48;
+cursor:pointer
+}
+
+.chapter{
+margin-bottom:100px;
+padding-bottom:60px;
+border-bottom:1px solid rgba(255,255,255,.08);
+opacity:0;
+transform:translateY(40px);
+transition:.8s
+}
+.chapter.show{
+opacity:1;
+transform:translateY(0)
+}
+.chapter::before{
+content:"";
+position:absolute
+}
+
+@keyframes typing{
+from{width:0}
+to{width:100%}
+}
+@keyframes blink{
+50%{border-color:transparent}
+}
+.chapter h2{
+color:#73ff48;
+font-size:2rem;
+margin-bottom:10px
+}
+.chapter h3{
+color:#00d9ff;
+margin-bottom:20px
+}
+.chapter p{
+font-size:18px;
+color:#ddd
+}
+
+/* FOOTER */
+footer{
+padding:30px;
+text-align:center;
+border-top:1px solid rgba(255,255,255,.08)
+}
+
+/* MOBILE */
+@media(max-width:900px){
+
+.hero{
+height:55vh
+}
+
+.hero-content h1{
+font-size:2.3rem
+}
+
+.container{
+grid-template-columns:1fr;
+padding:25px
+}
+
+.sidebar{
+position:relative;
+top:0
+}
+
+.reader{
+padding:25px
+}
+
+.jump{
+flex-direction:column
+}
+
+.jump select,
+.jump button{
+width:100%
+}
+
+.chapter h2{
+font-size:1.5rem
+}
+
+.chapter p{
+font-size:16px!important
+}
+
+nav{
+padding:12px 20px
+}
+
+.logo{
+font-size:1rem
+}
+
+#progressCircle{
+display:none
+}
+}
+</style>
+</head>
+<body>
+
+<div class="progress"></div>
+<div id="particles"></div>
+
+<nav>
+
+<div class="logo">
+The Message <span>Table</span>
+</div>
+
+<div class="nav-right">
+
+<div id="progressCircle">
+0%
+</div>
+
+<div class="controls">
+<button onclick="font(1)">
+<i class="ri-add-line"></i>
+</button>
+
+<button onclick="font(-1)">
+<i class="ri-subtract-line"></i>
+</button>
+</div>
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<div class="hero-content">
+<div class="logo">Novel<span>ium</span></div>
+
+<h1>The Message Table</h1>
+
+<p>
+A mysterious table. Unknown messages.
+A destiny waiting to be revealed.
+</p>
+
+</div>
+
+</section>
+
+<div class="container">
+
+<aside class="sidebar">
+
+<img src="the message table.png">
+
+<h3>The Message Table</h3>
+
+<p>Author : Anmol Chandel</p>
+
+<p>Genre : Mystery • Romance</p>
+
+<p>Total Chapters : 11</p>
+
+
+<!-- <p>Reading Time : 4 Hours</p> -->
+
+<a href="#" class="btn bookmark" id="bookmarkBtn">
+Bookmark
+</a>
+
+<a href="#" class="btn share" onclick="copyLink()">
+Share Novel
+</a>
+<div class="logo">Novel<span>ium</span></div>
+</aside>
+
+<main class="reader">
+
+<div class="jump">
+
+<select id="chapterSelect">
+<option value="c1">Chapter 1</option>
+<option value="c2">Chapter 2</option>
+<option value="c3">Chapter 3</option>
+<option value="c4">Chapter 4</option>
+<option value="c5">Chapter 5</option>
+<option value="c6">Chapter 6</option>
+<option value="c7">Chapter 7</option>
+<option value="c8">Chapter 8</option>
+<option value="c9">Chapter 9</option>
+<option value="c10">Chapter 10</option>
+<option value="c11">Chapter 11 The End</option>
+</select>
+
+<button onclick="jump()">
+Go
+</button>
+
+</div>
+
+<section class="chapter" id="c1">
+
+<h2 class="typing">
+CHAPTER 1
+</h2>
+
+<h3>“Who replied ?”</h3>
+
+<p>
+
+My name is Anmol, and this story began with three words written on a restaurant table.  <br>
+
+“I am frustrated.”  <br>
+
+Sounds strange, doesn’t it? <br>
+Trust me, if someone had told me a year ago that these three words would completely change my life, I wouldn’t have believed them either. At that time, my life wasn’t exactly bad, but it wasn’t going the way I wanted either. I had just finished another exhausting day. My mind was full of questions. <br>
+
+What am I supposed to do with my life?  <br>
+
+Will I ever achieve my dreams? <br>
+
+Am I wasting my time? <br>
+
+Those questions followed me everywhere. <br>
+
+That evening, instead of going home directly, I stopped at a small restaurant near the market. It wasn’t a fancy place. The paint on the walls was fading, the fans made strange noises, and the wooden tables. I had visited that restaurant many times before. The waiter already knew my usual order. “One coffee. With No sugar.” <br>
+
+I sat at my favourite corner table and waited. The restaurant wasn’t crowded. A few people were eating, some were busy on their phones, and soft music played in the background. I remember staring at the table in front of me while my coffee slowly cooled down. I don’t know why, but that day I felt unusually frustrated. <br>
+
+Maybe it was because everyone around me seemed to know what they wanted from life while I was still trying to figure everything out. Maybe it was because I was tired. Or maybe I simply needed someone to talk to. Without thinking much, I pulled a pen from my pocket. <br>
+
+My eyes fell upon the wooden table. And for reasons I still don’t understand, I wrote:   <br>
+
+“I am frustrated.” <br>
+
+I looked at it for a few seconds and laughed. "Great job, Anmol," I said to myself. "Now you're sharing your problems with furniture." After finishing my coffee, I left. Honestly, I forgot about it. Or at least I tried to. <br>
+
+The next afternoon, I returned to the same restaurant. As soon as I sat down, my eyes went directly to the table. And then I saw it. Someone had replied. Right below my message, written in neat handwriting, were four simple words. <br>
+
+“Why are you frustrated?” <br>
+
+For a few seconds, I just stared. Someone had actually answered me. I looked around the restaurant. A man was reading a newspaper. Two college students were discussing something over a plate of noodles. A family sat near the entrance. Nobody seemed interested in me. Yet someone among all these people had read my message and decided to reply. <br>
+
+ I leaned closer and looked at the handwriting. It was neat. Careful. The letters were rounded and elegant. Very different from my rushed, messy writing. Of course, handwriting doesn’t reveal a person’s identity. But for some reason, I found myself thinking the writer might be a girl. Maybe it was the way the words were written. Maybe it was just my imagination. <br>
+
+Either way, from that moment on, I began referring to the stranger as “she” inside my head. I didn’t know her name. I didn’t know her age. I didn’t know what she looked like. For all I knew, I could be completely wrong. But something about those words felt gentle. The kind of gentleness I hadn’t felt in a long time. I sat there for several minutes, wondering whether I should reply. Eventually, curiosity won. I took out my pen and wrote beneath her question. <br>
+
+“Because life isn’t going the way I planned.” <br>
+
+I stared at the sentence for a moment. Then I left. As I walked home, my mind wasn’t occupied by my problems anymore. Instead, it was occupied by a stranger. A stranger with beautiful handwriting. A stranger who had asked me a simple question. A stranger I would probably never meet. <br>
+
+At least, that’s what I believed at the time. <br>
+
+</p>
+
+</section>
+
+<section class="chapter" id="c2">
+
+<h2 class="typing">
+CHAPTER 2
+</h2>
+
+<h3>“I keep coming back.”</h3>
+
+<p>
+
+I wish I could tell you that I forgot about the message. I didn't. The entire night, my mind kept returning to those four words.  "Why are you frustrated?". It was ridiculous. Out of all the things happening in my life, I was thinking about a sentence written on an old restaurant table. I even wondered if someone had wiped it away by now.  <br>
+
+
+ 
+
+Maybe the waiter had cleaned the table. Maybe someone else had written over it. Maybe I had imagined the whole thing. The next afternoon, I found myself standing outside the same restaurant. I smiled at my own stupidity. <br>
+
+"You're really here because of a stranger's handwriting?" <br>
+
+I whispered to myself. I walked inside. The waiter noticed me and smiled.  "The usual?" <br>
+
+I nodded. But honestly, I wasn't there for the coffee. I was there for the table. As casually as I could, I walked toward the corner. My heartbeat was strangely fast. The message was still there. And beneath my reply... There was another one. <br>
+
+"Then stop planning life so much." <br>
+
+I couldn't help but smile. Such a simple sentence. Yet somehow, it felt like advice from someone who knew exactly what I was going through. I looked around the restaurant again. <br>
+
+Who was she? Was she here right now? Had she already left? Did she come every morning? Every evening? Was she watching me from somewhere, laughing because I kept looking around like a detective? <br>
+
+I almost laughed at myself. I didn't even know if the writer was actually a girl. I was simply assuming. Maybe because the handwriting was so neat. Maybe because something about the words felt... gentle. Or maybe my imagination had already started creating a person behind those messages. I picked up my pen. For almost a minute, I didn't write anything. <br>
+
+How do you talk to someone you've never met? How do you start a conversation with a stranger whose face you've never seen? Finally, I wrote, <br>
+
+"Easy for you to say." <br>
+
+It wasn't clever. It wasn't deep. But it was honest. I closed the pen and sat there, sipping my coffee. For the first time in weeks, I wasn't thinking about my career. I wasn't worrying about my future. I wasn't overthinking my life. I was wondering what a stranger would write next.  <br>
+
+.  .  .  .  . <br>
+
+That became our routine. I would visit the restaurant almost every day. Sometimes after lunch. Sometimes in the evening. Sometimes just for ten minutes. Not because the coffee was good. It wasn't. I came because of the table. Some days there would be a new message waiting for me. Some days there wouldn't. Those were the longest days. <br>
+
+ 
+
+I would stare at the empty space, hoping new words would magically appear. Then I'd leave feeling strangely disappointed. Whenever there was a reply, my entire mood changed. Slowly, our conversations became longer. Not long enough to fill a page. Just enough to make me curious. <br>
+
+.  .  .  .  . <br>
+
+"What's your favourite weather?" <br>
+
+"Rain. It makes the world quieter." <br>
+
+ <br>
+
+ "Do you always give advice to strangers?" <br>
+
+"Only the ones who look like they need it." <br>
+
+ <br>
+
+ "You're assuming I need help." <br>
+
+"You're assuming I don't." <br>
+
+.  .  .  .  . <br>
+
+I never knew when she visited. Sometimes I'd leave a message in the evening and receive a reply the next afternoon. Other times, she'd answer within a few hours. It became a game neither of us had agreed to play. A game where neither player knew the other's face. Days quietly turned into weeks. Without realizing it, I had started looking forward to every tomorrow. Not because life had become stress-free. But because somewhere in this city... A stranger was waiting to continue our conversation. And somehow... That had become the best part of my days. <br>
+
+That night, while lying in bed, one thought refused to leave my mind. <br>
+
+What if one day... <br>
+
+She stopped replying? <br>
+
+ 
+
+</p>
+
+</section>
+
+<section class="chapter" id="c3">
+
+<h2 class="typing">
+CHAPTER 3
+</h2>
+
+<h3> "Her silence affects me."</h3>
+
+<p>
+People often say that habits are dangerous. I never understood what they meant until a stranger became part of my daily routine. Every afternoon, after finishing whatever work I had, my feet would automatically lead me to the same restaurant. It became so normal that I stopped questioning it. <br>
+
+The waiter didn't even ask what I wanted anymore. He would smile, nod his head, and a few minutes later, my coffee would arrive on the table. Sometimes I wondered if he had noticed anything. Maybe he thought I liked sitting in that corner. Maybe he thought I came because of the coffee. If only he knew. <br>
+
+It wasn't the coffee. It wasn't even the restaurant. It was the table. That old wooden table had become the only place where I felt someone was listening. <br>
+
+The messages continued. Not every day. Sometimes there would be two messages in a single day. Sometimes there wouldn't be any for three days. Those three days felt strangely empty. I would sit there, pretending to drink my coffee while secretly hoping to find new words waiting for me. When there weren't any... I'd leave feeling disappointed. I hated admitting it, but it was true. A stranger's silence had started affecting my mood. One evening, I found a new message. <br>
+
+"Did today get any better?" <br>
+
+I smiled before I even realized it. I picked up my pen. <br>
+
+"Not really. But this question helped." <br>
+
+I left. The next day... Another reply. <br>
+
+"Then I'll keep asking." <br>
+
+I don't know why, but I laughed. It was such a small promise. Yet somehow... It made the day feel lighter. <br>
+<br>
+Her: "What's your favourite season?" <br>
+
+Me: "Winter." <br>
+
+The next day... <br>
+
+Her: "Why?" <br>
+
+Me: "Because winter mornings feel honest. They don't pretend to be warm." <br>
+
+ <br>
+
+Another day... <br>
+
+Me: "And yours?" <br>
+
+The answer came the following afternoon. <br>
+
+Her: "The rainy season." <br>
+
+"People complain about rain." <br>
+
+"I like it because it slows the world down." <br>
+
+I read that sentence three times. Then four. Somehow, I could imagine her sitting near a window, watching the rain with a cup of tea. The funny part? I had absolutely no reason to imagine that. I didn't know who she was. Maybe she hated tea. Maybe she'd never even sat near a window while it rained. My mind had started creating a person from nothing but handwriting. <br>
+
+One afternoon, curiosity got the better of me. I wrote, <br>
+
+"I still don't know anything about you." <br>
+
+The next day, her reply was waiting. <br>
+
+"You know enough." <br>
+
+I frowned. <br>
+
+"Do I?" <br>
+
+There was no answer that day. Nor the next. For two whole days, the space beneath my question remained empty. I wondered if I had asked something I shouldn't have. Had I made her uncomfortable? Was that the end of our strange friendship? On the third day, I almost decided not to visit the restaurant. But something inside me refused. I went anyway. As I reached the table, I noticed fresh handwriting. <br>
+
+"Some stories become less beautiful when they're told too quickly." <br>
+
+I read it once. Then again. I leaned back in my chair and smiled. Whoever she was... She knew exactly how to leave me thinking.  <br>
+
+That evening, while walking home, I realized something that caught me completely off guard. I wasn't going to the restaurant because I was lonely anymore. I was going because I genuinely wanted to know what she would write next. <br>
+
+Somewhere in this city... <br>
+
+There was a stranger who knew nothing about my face... Yet somehow... She was becoming the first person I wanted to share my day with. And for the first time... That thought scared me. Because if words alone could make someone this important... What would happen if one day... <br>
+
+They suddenly disappeared? <br>
+</p>
+
+</section>
+
+
+<section class="chapter" id="c4">
+
+<h2 class="typing">
+CHAPTER 4
+</h2>
+
+<h3>“More Than Just Words”</h3>
+
+<p>
+
+Looking back now, I don't remember the exact day when a stranger became the first person I wanted to talk to. Maybe it wasn't a single day. Maybe it happened one message at a time. One question. One answer. One smile. <br>
+
+Until one day, I realized that I was no longer writing to a stranger. I was writing to someone who understood me. The restaurant had become a familiar place. The waiter greeted me with a smile. The owner would occasionally ask, "Everything okay, beta?" <br>
+
+I'd simply nod. If only they knew that my day depended on whether a few new words were waiting for me on that old wooden table. One evening, I found a question waiting for me. <br>
+
+"What's something you've never told anyone?" <br>
+
+I read it twice. It was the first time either of us had asked something so personal. I stared at the table for several minutes. Should I answer? Should I pretend I never saw it?  In the end... I wrote the truth. <br>
+
+"I'm afraid that I'll live an ordinary life." <br>
+
+I closed my pen. That sentence stayed with me all night. It wasn't something I had ever admitted out loud. Not to my friends. Not to my family. Not even to myself. Yet somehow... I had written it for someone whose face I didn't even know.  <br>
+
+The next day, I almost ran to the restaurant. She had replied. <br>
+
+"There's nothing wrong with an ordinary life." <br>
+
+"The saddest life is the one where people stop dreaming." <br>
+
+I couldn't explain why... But those words felt less like advice... And more like understanding. Days continued to pass. Sometimes we'd write long answers. Sometimes only one sentence. But every sentence carried meaning. <br>
+
+ <br>
+
+"What's your favorite time of the day?" <br>
+
+"Sunset." <br>
+
+"Why?" <br>
+
+"Because it reminds me that beautiful things can end... and still be beautiful."<br> 
+
+ <br>
+
+I smiled. Whoever she was... She looked at the world differently. A few days later, I decided to ask something. <br>
+
+"Do you come here every day?" <br>
+
+The answer arrived the next afternoon. <br>
+
+"Often enough." <br>
+
+I laughed. That wasn't an answer. So, I wrote again. <br>
+
+"That's cheating." <br>
+
+The next day... <br>
+
+"Maybe." <br>
+
+I shook my head. She had a habit of answering only half my questions. And somehow... That only made me more curious. One rainy evening, the restaurant was almost empty. The sound of raindrops echoed against the glass windows. I looked outside before picking up my pen. <br>
+
+"It's raining today." <br>
+
+I didn't know why I wrote something so obvious. The next day, she replied. <br>
+
+"I know." <br>
+
+"I was here yesterday too." <br>
+
+I stopped reading. I looked around the restaurant. Yesterday... She had been here. While I was here. We had been in the same room. At the same time. Maybe only a few tables apart. And neither of us knew. For some reason, my heart started beating faster. I replayed yesterday in my mind. The girl near the window? The one reading a book? The customer wearing a blue hoodie? The woman sitting alone with headphones? Any of them could have been her. Or none of them. <br>
+
+ <br>
+
+I smiled to myself. The mystery had only become deeper. That evening, as I stood up to leave, something unexpected happened. The owner stopped me near the counter. <br>
+
+"You come here almost every day now,"   <br>
+
+     he said with a warm smile. <br>
+
+"The coffee can't be that good." <br>
+
+I laughed. <br>
+
+"No... it isn't." <br>
+
+"Then what keeps bringing you back?" <br>
+
+I looked toward the old wooden table. For a moment, I almost told him everything. <br>
+
+Instead, I simply smiled. <br>
+
+"I guess..." <br>
+
+"I like the conversations here." <br>
+
+He looked around the restaurant, confused. <br>
+
+"There isn't anyone sitting with you." <br>
+
+"I know." <br>
+
+I paid the bill and walked out before he could ask another question. At that time, I didn’t know about that the owner already knows about the message table it's obvious he read that messages, but he didn’t rub it.<br> 
+
+ As I stepped into the cool evening air, I couldn't help but look back through the restaurant's glass window. The table was empty. The chair across from mine was empty. And yet... It had never felt occupied before. Because somewhere... Somehow... Someone always returned to that chair after I left. And for the first time... I found myself wishing that one day... I'd accidentally see her. Not to end the mystery.  <br>
+
+Just to know that she was real. <br>
+
+ 
+
+ <br>
+
+</p>
+
+</section>
+
+
+<section class="chapter" id="c5">
+
+<h2 class="typing">
+CHAPTER 5
+</h2>
+
+<h3>” The Stranger Who Knew Me Best”</h3>
+
+<p>
+
+People usually become friends by talking. We became friends by waiting. Waiting for the next reply. Waiting for the next question. Waiting for the next reason to visit the restaurant. <br>
+
+Somehow... <br>
+
+Waiting had become my favourite part of the day. One afternoon, as I reached the table, I noticed something different. There wasn't a question waiting for me. Instead, there was just one sentence. <br>
+
+"You smile more now." <br>
+
+I stopped. I read it again. Then again. How did she know that? Had she seen me? Was she sitting somewhere in the restaurant while I was reading the messages? I slowly looked around. The restaurant was busier than usual. A family occupied the table near the entrance. Three college boys laughed loudly in one corner. Near the window, a girl was reading a novel. Another customer sat with her back toward me. Anyone could have been her. Or maybe...None of them. I smiled without realizing it. <br>
+
+Then I picked up my pen. <br>
+
+"Maybe that's because of you." <br>
+
+For the first time... I left a message that wasn't just an answer. It was a feeling. The next day, I came earlier than usual. The message was already waiting. <br>
+
+"Then don't stop smiling." <br>
+
+I looked at those four words for a long time. It amazed me how someone I'd never met could improve my day so easily. Our conversations slowly became less about life... And more about each other. Not names. Not addresses. Not ages. Just pieces of who we were. <br>
+
+"Do you read books?" <br>
+
+"Only the ones that make me forget time." <br>
+
+ <br>
+
+"What's your favorite sound?" <br>
+
+"Rain on a window." <br>
+
+"Yours?" <br>
+
+"Someone laughing without pretending." <br>
+
+ <br>
+
+"Do you believe strangers can change your life?" <br>
+
+I stared at that question. Maybe because... Without realizing it...She already had. I wrote only one word. <br>
+
+"Yes." <br>
+
+Days passed. The table had started running out of space. Every empty corner now held a memory. Questions, Answers, Jokes, Tiny arguments, Half-finished conversations. It looked messy. To everyone else... It was an old table covered in random handwriting. <br>
+
+To me...It had become the most beautiful place in the city. One evening, while waiting for my coffee, the waiter placed it in front of me and smiled. <br>
+
+"You know..." <br>
+
+"You've changed." <br>
+
+I looked up. <br>
+
+"What do you mean?" <br>
+
+He shrugged. <br>
+
+"When you first started coming here, you always looked tired." <br>
+
+"But these days..." <br>
+
+He smiled.... <br>
+
+"You leave smiling." <br>
+
+I looked at the table. Without thinking, I ran my fingers gently over the words written into the wood. Maybe he was right. Maybe I had changed. Before leaving that evening, I wrote something I hadn't planned to. <br>
+
+"Can I ask you something?" <br>
+
+The next day... The answer was waiting. <br>
+
+"You just did." <br>
+
+I laughed so loudly that even the waiter turned around to look at me. I quickly looked down at my coffee, trying to hide my embarrassment. She had done it again. Every time I expected a serious answer... <br>
+
+She surprised me. So, I tried again. <br>
+
+"A real question this time." <br>
+
+I left the restaurant smiling. The following afternoon, I walked in with the strange excitement that had become normal for me. As soon as I reached the table... <br>
+
+I saw her reply. <br>
+
+"Go ahead." <br>
+
+I uncapped my pen. For the first time... My hand refused to move. The question was in my mind. But writing it felt different. Dangerous. Because once I asked it... There would be no taking it back. I took a deep breath. And finally wrote... <br>
+
+"Have you ever wanted to meet the person you're writing to?" <br>
+
+I stared at the sentence for several seconds. Then I quietly closed my pen. For the first time since this strange conversation had begun... I wasn't sure if I wanted an answer. As I walked out of the restaurant, I looked back one last time at the table. The question remained there. Waiting <br>
+
+Just like me. <br>
+
+</p>
+
+</section>
+
+
+
+<section class="chapter" id="c6">
+
+<h2 class="typing">
+CHAPTER 6
+</h2>
+
+<h3> ” Some Mysteries Are Worth Waiting For”</h3>
+
+<p>
+
+I barely slept that night. It wasn't because I had asked a difficult question. It was because, for the first time, I had asked something that could change everything. <br>
+
+"Have you ever wanted to meet the person you're writing to?" <br>
+
+It sounded simple. But it wasn't. If she said no... Maybe our conversations would never feel the same again. If she said yes... Then what? <br>
+
+Would we actually meet? <br>
+
+What if reality ruined everything we had built with words? The questions followed me until the next afternoon. I reached the restaurant earlier than usual. The owner looked at me and smiled. <br>
+
+"You're getting earlier every day." <br>
+
+I laughed nervously. <br>
+
+"I guess I couldn't wait." <br>
+
+He didn't know what I meant. Or maybe he knows And maybe that was for the best. I walked toward the table. My heart was beating so loudly that I could almost hear it. There was a reply. I smiled immediately. Then I started reading. <br>
+
+"Yes." <br>
+
+That was it. Just one word. I stared at it for almost a minute. She had answered. She wanted to meet me. <br>
+
+But... <br>
+
+There was more. Written just below it. <br>
+
+"But some mysteries are too beautiful to solve too soon." <br>
+
+I leaned back in my chair. I didn't know whether to smile or feel disappointed. Maybe both. She hadn't rejected the idea. She hadn't accepted it either. She had simply... postponed it. I picked up my pen. <br>
+
+"Are you always this confusing?" <br>
+
+I smiled while writing it. The next day... She replied. <br>
+
+"Only with people worth confusing." <br>
+
+I laughed so hard that the waiter looked over at me again. <br>
+
+"Everything alright?" he asked. <br>
+
+"Yeah." <br>
+
+I smiled. <br>
+
+"Better than alright." <br>
+
+Weeks continued to pass. Our conversations became lighter. Sometimes we argued over silly things. <br>
+
+"Tea is better than coffee." <br>
+
+"That's objectively wrong." <br>
+
+"Says who?" <br>
+
+"Me." <br>
+
+"Your opinion has been rejected." <br>
+
+ <br>
+
+Another day... <br>
+
+"Pineapple belongs on pizza." <br>
+
+I stared at the message in complete disbelief. I immediately wrote,  <br>
+
+"I refuse to continue this conversation." <br>
+
+The next afternoon... <br>
+
+"You'll be back tomorrow." <br>
+
+She was right. I came back. One evening, while reading one of her replies, I noticed something. There was a tiny ink stain beside the last word. It looked as though the pen had rested there for a second before finishing the sentence. I gently touched the dried ink with my finger. It was such a tiny thing. Meaningless to anyone else. <br>
+
+But somehow... <br>
+
+It reminded me that there was a real person behind these words. Someone who held the pen. Someone whose hand had slipped for just a moment. Someone who probably had no idea that I was smiling because of an ink stain. That night, I realized something strange. I no longer wondered what she looked like. Months ago, that would have been my first question. <br>
+
+Now... <br>
+
+I wondered what made her laugh. What kind of books she liked. Whether she hummed songs without realizing it. Whether she looked at the sky when she was thinking. Whether she smiled after writing something clever. Without ever seeing her... I had started imagining an entire world around her. The next afternoon, I found another question waiting for me. <br>
+
+"Can I ask you something?" <br>
+
+I smiled. <br>
+
+"Of course." <br>
+
+I expected something playful. Maybe another debate about coffee. Instead... <br>
+
+The next day's message contained only one sentence. <br>
+
+"If one day I suddenly stopped replying..." <br>
+<br>
+ 
+
+I felt my smile disappear. My eyes stayed fixed on the words. I kept reading.<br> 
+
+"Would you eventually forget me?" <br>
+
+For the first time... I didn't know what to write. Because until that moment... I had never considered that possibility. The restaurant suddenly felt quieter. The coffee tasted colder. And for reasons I couldn't explain... That single question frightened me more than anything she'd ever written. I uncapped my pen. Then capped it again. <br>
+
+Some questions... Deserve more than a quick answer. <br>
+
+ 
+     
+</p>
+
+</section>
+
+
+<section class="chapter" id="c7">
+
+<h2 class="typing">
+CHAPTER 7
+</h2>
+
+<h3> " Names "</h3>
+
+<p>
+
+I spent almost an hour looking at her question. <br>
+
+"If one day I suddenly stopped replying... would you eventually forget me?" <br>
+
+There were hundreds of answers I could have written. I could have made a joke. I could have ignored it. I could have changed the subject. Instead... I wrote the first thing that came to my mind. <br>
+
+"Some people leave memories before they leave." <br>
+
+"You already have." <br>
+
+I placed the pen down. For some reason... I felt lighter. It wasn't a perfect answer. But it was honest. The next afternoon, I walked into the restaurant with the same excitement that had become part of my life. Her reply was already waiting. <br>
+
+"Thank you." <br>
+
+Nothing else. <br>
+
+Just those two words. Yet they felt different. There was something about them... As if they carried emotions she couldn't fit into a sentence. A week passed. Our conversations became quieter. <br>
+
+Not awkward. Just... calmer. <br>
+
+We no longer needed long conversations every day. Sometimes one sentence was enough. Sometimes just knowing the other person had replied was enough. <br>
+
+ <br>
+
+One evening, I stared at the table for a long time. Then I smiled. Maybe it was time. I uncapped my pen and wrote, <br>
+
+"We've shared our thoughts..." <br>
+
+"We've shared our fears..." <br>
+
+"But we're still strangers."<br> 
+
+I hesitated for a moment. Then I continued. <br>
+
+"My name is Anmol." <br>
+
+For the first time since this strange story had begun... I had written something that truly belonged to me. Not an opinion. Not a joke. Not a memory.  Just... <br>
+
+My name. <br>
+
+I don't think I've ever been more nervous waiting for a reply. The next day felt longer than any before. Even the walk to the restaurant felt endless. As I reached the table... I saw fresh handwriting. I smiled before I even started reading. <br>
+
+"Hello, Anmol." <br>
+
+I laughed quietly. Seeing my own name written by her felt strangely comforting. Then I looked at the next line. <br>
+
+"My name is..." <br>
+
+I stopped breathing. <br>
+
+"Shristi." <br>
+
+I read it again, Shristi.... <br>
+
+Such a simple name. Yet somehow... It felt as though I had known it forever. I whispered it under my breath. <br>
+
+"Shristi." <br>
+
+For the first time... The stranger had a name. And somehow... The mystery felt even more beautiful. I smiled and picked up my pen. <br>
+
+"Nice to meet you, Shristi." <br>
+
+Then, after staring at the empty space for almost a minute, I added one more sentence. <br>
+
+"Would you finally like to meet... in person?" <br>
+
+I looked at the words. There it was. The question I had been afraid to ask for months. I closed my pen. Finished my coffee. And quietly walked out of the restaurant. For the first time... I wasn't afraid of the answer. I was afraid of the wait. Because somewhere in this city... <br>
+
+A girl named Shristi was about to decide whether our story would remain written on wood... <br>
+
+Or finally begin in real life. <br>
+
+ <br>
+
+</p>
+
+</section>
+
+
+<section class="chapter" id="c8">
+
+<h2 class="typing">
+CHAPTER 8
+</h2>
+
+<h3>“Sunday, 5:00 PM”</h3>
+
+<p>
+
+I don't know how many times I looked at my phone that night. Not because I was expecting a message. We never exchanged phone numbers. We never even knew each other's faces. <br>
+
+Still... <br>
+
+I couldn't stop thinking about one question. Would she say yes? The next afternoon, I reached the restaurant almost an hour earlier than usual. The owner laughed as soon as he saw me. <br>
+
+"You're becoming my most loyal customer." <br>
+
+I smiled. <br>
+
+"If only you knew why." <br>
+
+He shook his head, still smiling. <br>
+
+"Same coffee?" <br>
+
+"Yeah." <br>
+
+"The usual." <br>
+
+I walked toward the table. My heartbeat had become impossible to ignore. Every step felt heavier than the last. Then... <br>
+
+I saw it. Fresh handwriting. I slowly began reading. <br>
+
+"I think..." <br>
+<br>
+ 
+
+I smiled. <br>
+
+"It's finally time." <br>
+
+My hands trembled. I continued. <br>
+
+"This Sunday." <br>
+
+"Five in the evening." <br>
+
+"The same restaurant." <br>
+
+"Don't be late." <br>
+
+For a few seconds... The entire restaurant disappeared. The noise, The people, the music, everything faded. There was only one thought in my head. I was finally going to meet her. I don't remember finishing my coffee. I don't even remember leaving the restaurant. I only remember smiling. A smile so genuine that even strangers passing me on the road smiled back. <br>
+
+The next few days felt endless. Every morning seemed longer. Every evening passed slower. I found myself standing in front of my wardrobe more often than usual. I even laughed at myself. <br>
+
+"What are you doing, Anmol?" <br>
+
+"You don't even know what she looks like." <br>
+
+Then another thought would appear. <br>
+
+"What if she doesn't like how I look?" <br>
+
+"What if she expected someone else?" <br>
+
+"What if she walks away?" <br>
+
+I shook my head. <br>
+
+"No." <br>
+
+If we could understand each other without ever seeing each other... Then surely... A face wouldn't change that. Sunday finally arrived. I woke up before my alarm. For the first time in months... I actually cared about what I was going to wear. I tried one shirt. Changed it, then another, Changed that too. <br>
+
+Eventually, I settled on a simple white shirt and a blue jacket. Nothing fancy. <br>
+
+Just... me. <br>
+
+ <br>
+
+By four-thirty, I was already standing outside the restaurant. The owner looked surprised. <br>
+
+"You've never come this early." <br>
+
+I smiled nervously. <br>
+
+"I know." <br>
+
+He looked at me for a second. Then quietly pointed toward my usual table. <br>
+
+"Go." <br>
+
+I sat down, the chair across from me was empty. For now, I kept looking at the entrance. Every time the door opened... My heart skipped a beat. A young woman entered. <br>
+
+Not her, an elderly couple walked in. Not her, A college student. Not her, Five o'clock. I looked at the clock on the wall. Exactly five. I smiled. <br>
+
+"She's probably on her way." <br>
+
+Five minutes passed. Then ten, then fifteen, I told myself not to overthink Traffic, A delayed bus, anything could happen. <br>
+
+At exactly 5:18 PM... <br>
+
+The restaurant door opened again. I looked up immediately. A girl stepped inside. She wore a light blue kurta over Jens. She paused near the entrance. She looked around the restaurant... As though she was searching for someone. Our eyes met for the briefest moment. My heart almost stopped. She hesitated. <br>
+
+Then... <br>
+
+She walked toward another table. I let out a quiet laugh. <br>
+
+"Calm down, Anmol." <br>
+
+"Every girl who walks into a restaurant isn't Shristi." <br>
+
+I looked back at the empty chair in front of me. Still empty. Outside, the evening sky slowly turned orange. Inside... <br>
+
+The chair across from me remained untouched. I checked the clock again. 5:42 PM. <br>
+
+Maybe... She was just running late. I looked toward the entrance one more time. And waited... <br>
+
+</p>
+
+</section>
+
+
+<section class="chapter" id="c9">
+
+<h2 class="typing">
+CHAPTER 9
+</h2>
+
+<h3> “The Empty Chair”</h3>
+
+<p>
+
+I kept looking at the entrance. Every time the glass door opened... My heart would race. Every single time... It was someone else. The chair across from me remained empty. I looked at my watch. <br>
+
+6:00 PM. "It's okay," I whispered to myself. <br>
+
+"She's probably just late." <br>
+
+I ordered another coffee, Not because I wanted one. Because I needed a reason to stay. The owner walked over to my table. <br>
+
+“You’ve been sitting here for quite a while.” <br>
+
+I smiled. <br>
+
+“I’m waiting for someone.” <br>
+
+He looked at the empty chair.<br> 
+
+“I hope they don’t keep you waiting for too long.” <br>
+
+“I hope so too.” <br>
+
+6:30 pm <br>
+
+The restaurant had started getting quieter People came. People left. Outside, the sun slowly disappeared behind the buildings. The yellow lights inside the restaurant became brighter. The chair in front of me stayed exactly the same. Empty. <br>
+
+At 7 o’clock… I finally stood up. For a moment…I looked at the table. Maybe…She had come, Maybe she’d seen me leave for the washroom, Maybe we’d somehow missed each other. It sounded impossible. Yet my mind searched for every explanation except the one I refused to accept. I quietly walked home. <br>
+
+That night, sleep never came. I kept replaying the evening in my head. The girl in the blue kurta, The people who walked in, The clock on the wall, The empty chair, Again, And again, And again. <br>
+
+The next afternoon, I reached the restaurant before anyone else. I walked straight to the table. Nothing, No new message. I smiled. <br>
+
+"She's probably apologizing in person tomorrow." <br>
+
+I ordered my coffee, Waited, Left. The following day… Still nothing, No apology, No explanation, No handwriting, Just empty wood, For the first time in months… The table looked like an ordinary table again. <br>
+
+Three days passed, Nothing, Five days, Nothing, Seven, Nothing, Every afternoon became exactly the same. Walk in, Look at the table, Feel disappointed ,Go home. Repeat. <br>
+
+The waiter had stopped asking questions. The owner had stopped smiling. Even they could sense that something had changed. One evening, as I quietly paid the bill, the owner stopped me.<br> 
+
+“You seem worried.” <br>
+
+I forced a smile. <br>
+
+“It’s nothing.” <br>
+
+He looked toward the table. Then back at me. <br>
+
+“You’ve been coming every day.” <br>
+
+“Waiting for someone.” <br>
+
+“But they never come.” <br>
+
+I didn’t answer. Because if I spoke… I knew my voice would break. Ten days, Still nothing, By now… The words on the table had started fading. Hundreds of fingers, Spilled coffee, Time itself. <br>
+
+Slowly erasing the only place where we’d ever existed together. I gently traced one of her old messages with my fingertips. The ink had become faint. Almost unreadable, Panic settled inside me. <br>
+
+What if… <br>
+
+This was all I had left? <br>
+
+Day 13 I walked into the restaurant with no expectations. Maybe that was worse than hope. I sat down, The chair opposite me was still empty. The table was still silent. I stared at it for a long time. <br>
+
+Then… <br>
+
+Without thinking… I took out my pen, For the first time in thirteen days… I wrote something., <br>
+
+“Where are you?” <br>
+
+I waited. Five minutes, Ten, Thirty, An hour, The words remained alone. No reply appeared beneath them. No familiar handwriting. <br>
+
+Nothing, I slowly closed the pen. My hands were trembling. For the first time since this strange story had begun… A thought entered my mind that I had been refusing to believe. Maybe… If I wanted answers…I would have to stop waiting. <br>
+<br>
+ 
+
+</p>
+
+</section>
+
+<section class="chapter" id="c10">
+
+<h2 class="typing">
+CHAPTER 10
+</h2>
+
+<h3> “Looking for a Stranger”</h3>
+
+<p>
+
+I don't remember how long I sat there after writing those three words. <br>
+
+"Where are you?" <br>
+
+The ink had already dried. The chair across from me was still empty. For the first time... I accepted that waiting wasn't enough anymore. If I wanted answers... I had to find the person behind the handwriting.  <br>
+
+I stood up and walked to the counter. The restaurant owner was arranging cups on a shelf. He looked at me and smiled. “The usual?” <br>
+
+I shook my head. <br>
+
+“Can I ask you something?” <br>
+
+He noticed the seriousness in my voice. He quietly put the cups down. <br>
+
+“Of course.” <br>
+
+I looked back at the table. <br>
+
+“You’ve seen me coming here for months.” <br>
+
+He nodded. <br>
+
+“I’ve been writing to someone.” <br>
+
+“I think…” <br>
+
+I paused. <br>
+
+“I think she used to write back.” <br>
+
+The owner’s smile slowly disappeared. For a few seconds… He didn’t say anything. His silence frightened me more than any answer could. Finally, he looked at the old wooden table. <br>
+
+“So…” <br>
+
+“It was you.”<br> 
+
+I frowned. <br>
+
+“You knew?” <br>
+
+He nodded slowly. <br>
+
+“I never read your messages.” <br>
+
+“But I knew two people were talking.” <br>
+
+“You always came in the afternoon.” <br>
+
+“And she usually came in the mornings.” <br>
+
+“We never stopped either of you.” <br>
+
+“It seemed…” <br>
+
+He smiled faintly. <br>
+
+“…special.” <br>
+
+I looked at him without blinking. <br>
+
+“Do you know who she is?” <br>
+
+He didn’t answer immediately. Instead, he looked toward the kitchen. As if wondering whether he should tell me. Finally, he spoke. <br>
+
+“I don’t know her very well.” <br>
+
+“But one of the waitresses does.” <br>
+
+A few minutes later... A young waitress walked over to our table. She looked at me with curiosity. <br>
+
+"Sir?" <br>
+
+The owner gently said, <br>
+
+"He's looking for the girl who used to write on the corner table." <br>
+
+The waitress looked surprised. <br>
+
+"Oh..." <br>
+
+"So you're him." <br>
+
+I stood there silently. She looked down for a moment before speaking. <br>
+
+"I didn't know you two had never met." <br>
+
+"We just..." <br>
+
+I smiled weakly. <br>
+
+"...talked." <br>
+
+She nodded. <br>
+
+"I've seen her here many times." <br>
+
+"She always carried a notebook." <br>
+
+"She'd order hot chocolate." <br>
+
+"And she'd sit by the window before coming over to write on the table." <br>
+
+Without realizing it... I smiled, For the first time... I could imagine a small part of her. Hot chocolate, A notebook, The window seat, It sounded exactly like the person I had imagined. <br>
+
+“Do you know where she lives?” <br>
+
+The waitress hesitated. <br>
+
+“I shouldn’t really give out someone’s address.” <br>
+
+“I understand.” <br>
+
+I turned to leave. <br>
+
+“It’s okay.” <br>
+
+Before I could take another step… She spoke again. <br>
+
+“Wait.” <br>
+
+I turned around. <br>
+
+“I don’t know her exact address…” <br>
+
+“But I know someone who does.” <br>
+
+“Her best friend.” <br>
+
+Half an hour later… I found myself standing outside a small stationery shop. The waitress had told me this was where her friend worked after college. My hands were cold. Not because of the weather. Because I finally felt close to finding her. I stepped inside. A young woman looked up from behind the counter. <br>
+
+“Can I help you?”<br> 
+
+I took a deep breath. <br>
+
+“I’m looking for someone.” <br>
+
+“Her name is…” <br>
+
+For the first time… I spoke her name out loud to another person. <br>
+
+“Shristi.” <br>
+
+The girl’s expression changed instantly. She stared at me, Confused, Then surprised, Then… Something else, Something I couldn’t understand.<br> 
+
+“Who are you?” <br>
+
+She asked quietly. I smiled. <br>
+
+“I’m…” <br>
+
+I stopped. What was I? A stranger? A friend? Someone she’d never even seen? After a long silence… I answered honestly. <br>
+
+“I’m Anmol.” <br>
+
+The girl continued looking at me. Then she slowly lowered her eyes. She didn’t speak. She simply whispered… <br>
+
+“So…” <br>
+
+“You really exist.” <br>
+
+A strange chill ran through my body. <br>
+
+“What do you mean?” <br>
+
+She looked at me again. Her eyes had started to fill with tears. <br>
+
+“I…” <br>
+
+She tried to speak. But the words refused to come out. Instead… <br>
+
+She reached into her bag. Pulled out a folded piece of paper. And handed it to me. <br>
+
+“It’s her address.” <br>
+
+I looked at the paper. Then back at her. <br>
+
+“Thank you.” <br>
+
+As I turned to leave… She quietly said something that made me stop. <br>
+
+“If you’re going…” <br>
+
+She swallowed hard. <br>
+
+“…prepare yourself.” <br>
+
+I slowly turned around. <br>
+
+“What happened?” <br>
+
+She looked away. <br>
+
+“I don’t think…I’m the one who should tell you.” <br>
+
+That evening… I stood in front of a small house. The address was written clearly on the gate. My hands trembled as I reached for the doorbell. This was it, In just a few moments… I was finally going to meet the girl whose words had changed my life. <br>
+
+I pressed the bell. Footsteps echoed from inside. The door slowly opened. A middle-aged woman stood there. She smiled kindly. <br>
+
+“Yes?” <br>
+
+I took a deep breath. <br>
+
+“My name is…Anmol.” <br>
+
+The smile on her face remained. <br>
+
+“Come in, beta.” <br>
+
+“You must be one of Shristi’s friends.” <br>
+
+I stepped inside. My heart was beating faster than ever before. I looked around the living room. My eyes searched every corner. Waiting, Hoping, Expecting her to walk in at any moment. I had no idea… That the next few minutes would change my life forever.<br>
+
+</p>
+
+</section>
+
+<section class="chapter" id="c11">
+
+<h2 class="typing">
+CHAPTER 11
+</h2>
+
+<h3>“The Last Message” </h3>
+
+<p>
+
+The woman standing in front of me smiled kindly.<br> 
+
+“Come in, beta. You must be one of Shristi’s friends.” <br>
+
+The word echoed inside my head. Was I? I had never seen her. Never heard her voice. Never celebrated her birthday. Never walked beside her. And yet… No word felt more right. I stepped inside. The house was warm. Family photographs covered the walls. There she was. A little girl with two ponytails. <br>
+
+A school uniform, A birthday cake, A graduation picture, For the first time… I saw her face, I couldn’t stop looking, She smiled in every photograph, Exactly the way I had imagined. Simple, Kind, Peaceful. <br>
+
+“Sit down, beta.” <br>
+
+Her father placed a glass of water in front of me. Her mother disappeared into the kitchen. I couldn’t take my eyes off the photographs. Every picture answered a question I had spent months asking. This was Shristi. The girl behind the words. <br>
+
+Her father smiled. <br>
+
+“So…How do you know our daughter?” <br>
+
+My mouth opened. But nothing came out. How could I explain Should I tell him we had spoken every day for months… Without ever meeting? Would he believe me? Would anyone? Finally… I smiled. <br>
+
+“We became friends.” <br>
+
+He nodded. <br>
+
+“College?” <br>
+
+I lowered my eyes.<br> 
+
+“No.” <br>
+
+“School?” <br>
+
+Again… I shook my head. He looked confused. Before he could ask another question… I quietly asked, <br>
+
+“Can I meet her?” <br>
+
+The room became silent. So silent… That even the ticking clock sounded loud. Her father looked at me. Then at the floor. His hands slowly tightened around the glass of water. From the kitchen… I heard something fall. <br>
+
+A plate. Then silence. Her mother walked back into the room. She was crying. I looked between them. Confused, My heart started beating faster. <br>
+
+“I…did I say something wrong?” <br>
+
+Neither of them answered. Finally… Her father took a deep breath. His voice trembled. <br>
+
+“Beta…Shristi…” <br>
+
+He couldn’t finish. He closed his eyes. Then whispered… <br>
+
+“She met with an accident.” <br>
+
+My breathing stopped.<br> 
+
+“It happened…thirteen days ago.” <br>
+
+I stared at him. No, No, That wasn’t possible. Thirteen days ago… That was the day… She never came. I looked at the photographs again. Then back at him. I wanted to ask a thousand questions. <br>
+
+Instead… Only one escaped my lips. <br>
+
+“Did…did she suffer?” <br>
+
+He nodded slowly. <br>
+
+“No, It happened quickly.” <br>
+
+Something inside me broke. But strangely… No tears came. I simply sat there. Looking at the floor. Unable to feel anything. The room became quiet again. Her mother gently wiped her tears. She smiled sadly. <br>
+
+“She used to come home happy….We never knew why.” <br>
+
+“Sometimes she’d sit in her room smiling while writing in a notebook…We thought she was writing stories.” <br>
+
+I closed my eyes. She wasn’t writing stories. She was writing to me. After a few minutes… I stood up. <br>
+
+“I should go.” <br>
+
+Her mother quickly said, <br>
+
+“At least have dinner first.” <br>
+
+I smiled politely. <br>
+
+“I can’t.” <br>
+
+I walked toward the door. One step, Two, Three Then suddenly… My legs gave up. I fell to my knees. Not because I wanted to. Because I couldn’t stand anymore. The tears finally came. I held my face in my hands. Trying to stay quiet. Trying not to cry. But grief doesn’t ask permission. It simply arrives. Her parents didn’t say anything. They just stood there Watching a boy mourn a daughter… They never knew had fallen in love. After a long time… I stood up. Wiped my face. Folded my hands. <br>
+
+“Thank you…” <br>
+
+I whispered. Not because I was grateful. Because I didn’t know what else to say. I walked out , The front door closed quietly behind me. And just like that… The shortest love story of my life had ended. We had shared our fears. Our dreams, Our laughter, Our silence, <br>
+
+But never… A single conversation face to face. I looked up at the night sky. For months… I had waited to hear her voice. <br>
+
+Now… <br>
+
+I was terrified that one day… I would forget how her handwriting looked. And somehow… That frightened me even more than losing her.<br>
+
+…………. <br>
+<br>
+Three months later. Life has a strange way of moving forward. Whether you're ready or not. People returned to work. Students went back to college. The traffic never stopped. The city never paused to remember one girl. But I did. Not a single day passed without thinking about her. Sometimes it was because it rained. Sometimes because I saw someone carrying a notebook. <br>
+
+ Sometimes because I walked past the restaurant without realizing it. Some memories don't ask for permission. They simply arrive. That evening, I stood outside the same restaurant. Nothing had changed. The old signboard still hung above the entrance. The same warm yellow lights glowed through the windows. Even the owner was standing behind the counter. When he saw me, he smiled. <br>
+
+“It has been a long time.” <br>
+
+I smiled back. <br>
+
+“Yeah…It has.” <br>
+
+He didn’t ask where I had been. And I was grateful for that. Some questions don’t need answers. I walked toward the corner. My corner, Our corner. <br>
+
+The old wooden table was still there. Time had faded most of the messages. Coffee stains covered a few words. Some sentences had disappeared completely. Only small pieces remained. Fragments of conversations. Tiny memories carved into wood. I gently ran my fingers across the table. Almost as if I was trying to remember the feeling of her handwriting. <br>
+
+I smiled. <br>
+
+“I You know…” <br>
+
+I whispered to the empty chair. <br>
+
+“I never got to hear your voice. I still don’t know whether you laughed loudly or quietly.” <br>
+
+I looked down at the faded words. <br>
+
+“But somehow…I know you.” <br>
+
+The owner quietly placed a cup of coffee on the table. <br>
+
+“I didn’t order this.” <br>
+
+He smiled. <br>
+
+“I know…It’s on the house.” <br>
+
+I thanked him with a small nod. For a while… The restaurant was completely silent. Just me. A cup of coffee. And a chair that would always remain empty. I reached into my pocket. The same pen. The one that had written every message. The one that had started everything. I uncapped it. For several minutes…I couldn’t decide what to write. Then… <br>
+
+Slowly…I wrote beneath the faded words that had changed my life. <br>
+
+“I’m not frustrated anymore.” <br>
+
+I looked at the sentence for a long time. Then I smiled. Not because I had forgotten her. But because she had taught me something. Life doesn’t always give us the ending we dream about. <br>
+
+Sometimes… <br>
+
+It gives us people who change us forever… Even if they’re only meant to stay for a little while. I placed the pen beside the cup. <br>
+
+Stood up. And looked at the chair across from me one last time. For just a second…I imagined her sitting there. Smiling. Looking at the table. Ready to argue with me about coffee again. I smiled back. Then quietly walked toward the exit. As I reached the door… A cool breeze entered the restaurant. It gently turned the pages of the menu lying on the counter. <br>
+
+For some reason… It felt like someone saying goodbye. I stepped outside. The evening sky was painted with shades of orange and blue. The city continued exactly as it always had. Cars passed by, People laughed, Life moved on, I looked back at the restaurant one last time. Then I whispered the words I should have said much earlier. <br>
+
+“Thank you, Shristi.” <br>
+
+No answer came. None was needed. Because some conversations… Never really end. They simply become memories.<br> 
+
+And some love stories… <br>
+
+Are never measured by how long they lasted. But by how deeply they changed the people who lived them. I turned around. <br>
+
+And kept walking. <br>
+
+This time… <br>
+
+Without looking back. <br>
+
+</p>
+
+</section>
+THE END.....
+
+</main>
+
+</div>
+
+<footer>
+© 2026 <div class="logo">Novel<span>ium</span></div> Built with ❤️ by Anmol Chandel.
+</footer>
+
+<script>
+
+/* FONT SIZE */
+
+let size=18;
+
+function font(v){
+size+=v;
+
+if(size<14)size=14;
+if(size>30)size=30;
+
+document.querySelectorAll('.chapter p')
+.forEach(p=>p.style.fontSize=size+'px');
+}
+
+/* CHAPTER JUMP */
+
+function jump(){
+let id=document.getElementById('chapterSelect').value;
+
+document.getElementById(id)
+.scrollIntoView({behavior:'smooth'});
+}
+
+/* PROGRESS BAR */
+
+window.addEventListener('scroll',()=>{
+
+let win=document.documentElement;
+
+let sc=
+(win.scrollTop/
+(win.scrollHeight-win.clientHeight))*100;
+
+document.querySelector('.progress')
+.style.width=sc+'%';
+
+document.getElementById('progressCircle')
+.innerText=Math.round(sc)+'%';
+});
+
+/* SHARE */
+
+function copyLink(){
+
+navigator.clipboard
+.writeText(window.location.href);
+
+alert("Novel Link Copied");
+}
+
+/* BOOKMARK */
+
+const btn=document.getElementById('bookmarkBtn');
+
+btn.addEventListener('click',e=>{
+e.preventDefault();
+
+localStorage.setItem(
+'messageTableBookmarked',
+'true'
+);
+
+btn.innerText='Bookmarked ✓';
+});
+
+/* PARTICLES */
+
+const particles=
+document.getElementById('particles');
+
+for(let i=0;i<80;i++){
+
+const p=document.createElement('span');
+
+p.classList.add('particle');
+
+p.style.left=Math.random()*100+'%';
+
+p.style.animationDuration=
+(8+Math.random()*12)+'s';
+
+p.style.animationDelay=
+Math.random()*5+'s';
+
+particles.appendChild(p);
+
+}
+
+/* SCROLL REVEAL */
+
+const observer=
+new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add('show');
+
+}
+
+});
+
+});
+
+document
+.querySelectorAll('.chapter')
+.forEach(el=>observer.observe(el));
+
+</script>
+
+</body>
+</html>
