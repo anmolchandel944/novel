@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon • A New Novel</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400&display=swap');
+
+        :root {
+            --gold: #d4af37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0f2e 100%);
+            color: #e0d4b8;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Subtle background elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+            animation: glow 15s ease infinite;
+            z-index: 1;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 720px;
+            padding: 2rem 1.5rem;
+            z-index: 2;
+            position: relative;
+            width: 100%;
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.2rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #e0d4b8, var(--gold), #e0d4b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInDown 1.2s ease forwards;
+        }
+
+        .subtitle {
+            font-size: 1.35rem;
+            letter-spacing: 6px;
+            opacity: 0.8;
+            margin-bottom: 2.5rem;
+            animation: fadeInDown 1.4s ease forwards;
+        }
+
+        .gif-container {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            height: 320px;
+            margin: 0 auto 2.5rem;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.4),
+                        inset 0 0 40px rgba(0, 0, 0, 0.6);
+            animation: float 6s ease-in-out infinite,
+                       borderPulse 4s ease-in-out infinite;
+        }
+
+        .gif-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .message {
+            font-size: 1.25rem;
+            line-height: 1.75;
+            max-width: 580px;
+            margin: 0 auto 2rem;
+            opacity: 0;
+            animation: fadeInUp 1.8s ease forwards 0.6s;
+        }
+
+        .message p {
+            margin-bottom: 1.4rem;
+        }
+
+        .footer {
+            margin-top: 3rem;
+            font-size: 1rem;
+            opacity: 0.6;
+            animation: fadeIn 2s ease forwards 1.2s;
+        }
+
+        /* Ornaments */
+        .ornament {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.1;
+            animation: sparkle 8s linear infinite;
+            z-index: 2;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-60px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(60px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 0.6; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-25px); }
+        }
+
+        @keyframes borderPulse {
+            0%, 100% { box-shadow: 0 0 60px rgba(212, 175, 55, 0.4), inset 0 0 40px rgba(0,0,0,0.6); }
+            50% { box-shadow: 0 0 90px rgba(212, 175, 55, 0.7), inset 0 0 60px rgba(0,0,0,0.8); }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.4; }
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.08; }
+            50% { opacity: 0.12; }
+        }
+
+        /* ================= SCROLL & RESPONSIVE ================= */
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 3.2rem;
+                letter-spacing: 2px;
+            }
+            .subtitle {
+                font-size: 1.1rem;
+                letter-spacing: 4px;
+            }
+            .gif-container {
+                max-width: 260px;
+                height: 260px;
+                margin-bottom: 2rem;
+            }
+            .message {
+                font-size: 1.1rem;
+            }
+            .container {
+                padding: 1.5rem 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2.6rem;
+            }
+            .gif-container {
+                max-width: 220px;
+                height: 220px;
+            }
+            .message {
+                font-size: 1rem;
+            }
+            .footer {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .title {
+                font-size: 2.3rem;
+            }
+            .gif-container {
+                max-width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Ornaments -->
+        <div class="ornament reveal" style="top: 12%; left: 8%; animation-delay: 0s;">✧</div>
+        <div class="ornament reveal" style="top: 22%; right: 10%; animation-delay: 2.5s;">⟡</div>
+        <div class="ornament reveal" style="bottom: 18%; left: 12%; animation-delay: 4s;">❦</div>
+
+        <h1 class="title reveal">COMING SOON</h1>
+        <p class="subtitle reveal">A NEW NOVEL</p>
+
+        <!-- GIF Container -->
+        <div class="gif-container reveal">
+            <img src="soon.gif"
+                 alt="Book Opening Animation"
+                 id="novel-gif">
+        </div>
+
+        <div class="message reveal">
+            <p>Dear Reader,</p>
+            <p>Thank you for your patience and excitement. A brand new story is currently being woven with care, filled with wonder, emotion, and unexpected turns.</p>
+            <p>We can't wait to share it with you very soon.</p>
+            <p>Stay tuned — something beautiful is on its way.</p>
+        </div>
+
+        <div class="footer reveal">
+            © 2026 • The Next Chapter Awaits
+        </div>
+    </div>
+
+    <script>
+        // Hover effect on GIF
+        const gif = document.getElementById('novel-gif');
+        gif.addEventListener('mouseenter', () => {
+            gif.style.transform = 'scale(1.08)';
+        });
+        gif.addEventListener('mouseleave', () => {
+            gif.style.transform = 'scale(1)';
+        });
+
+        // Scroll Reveal Animation
+        function handleScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        // Typewriter for footer
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.innerHTML = '';
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Initialize everything
+        window.addEventListener('load', () => {
+            // Trigger initial reveal
+            setTimeout(() => {
+                document.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+            }, 300);
+
+            // Typewriter effect on footer
+            const footer = document.querySelector('.footer');
+            const originalText = footer.textContent.trim();
+            footer.textContent = '';
+            setTimeout(() => {
+                typeWriter(footer, originalText, 40);
+            }, 1200);
+
+            // Scroll listener
+            window.addEventListener('scroll', handleScroll);
+        });
+
+        // Keyboard Easter egg
+        document.addEventListener('keydown', function(e) {
+            if (e.key.toLowerCase() === 'n') {
+                const container = document.querySelector('.container');
+                container.style.transition = 'all 0.6s ease';
+                container.style.transform = 'scale(1.03)';
+                setTimeout(() => {
+                    container.style.transform = 'scale(1)';
+                }, 600);
+            }
+        });
+    </script>
+</body>
+</html>
